@@ -56,14 +56,14 @@ public class ElevatorSubsystem extends SubsystemBase {
       // With this set, the gains and limits are in meters.
       .withMechanismCircumference(Meters.of(0.00635).times(2 * Math.PI))
       // Feedback constants (PID), in volts per meter of error, on the real robot and in simulation.
-      .withClosedLoopController(10, 0.0, 0.033)
-      .withSimClosedLoopController(122.611, 0.0, 0.033)
+      .withClosedLoopController(178.292, 0.0, 0.011)
+      .withSimClosedLoopController(178.292, 0.0, 0.033)
       // The fastest the closed loop is allowed to move and accelerate the elevator.
       // Feedforward constants, in volts per meter per second, on the real robot and in simulation.
-      .withFeedforward(new ElevatorFeedforward(0.0, 0.021, 7.822, 0.002))
-      .withSimFeedforward(new ElevatorFeedforward(.0, 0.021, 7.822, 0.002))
+      .withFeedforward(new ElevatorFeedforward(0.0, 0.007, 11.733, 0.001))
+      .withSimFeedforward(new ElevatorFeedforward(.0, 0.007, 11.733, 0.001))
       // Gearing from the motor rotor to the drum: 15.0 motor rotations per turn of it.
-      .withGearing(new MechanismGearing(3.0))
+      .withGearing(new MechanismGearing(9.0))
       // The elevator is a 2 stage cascade: each stage moves as far again as the one below
       // it, so the carriage moves 2 times as far as the chain or belt. This divides the
       // gearing above by the stages, so it has to come after it.
