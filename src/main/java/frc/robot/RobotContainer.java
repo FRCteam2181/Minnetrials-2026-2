@@ -7,6 +7,7 @@ package frc.robot;
 import static edu.wpi.first.units.Units.Meters;
 
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
 
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj.Joystick;
@@ -74,6 +75,8 @@ public class RobotContainer {
     // Add a simple auto option to have the robot drive forward for 1 second then stop
     autoChooser.addOption("Drive Forward", driveSubsystem.arcadeDriveCommand(0.5, 0).withTimeout(1));
 
+    NamedCommands.registerCommand("Elevator Max Height", elevatorSubsystem.runTo(Meters.of(0), Meters.of(0.01) ));
+
     // Set the options to show up in the Dashboard for selecting auto modes. If you
     // add additional auto modes you can add additional lines here with
     // autoChooser.addOption
@@ -140,7 +143,7 @@ public class RobotContainer {
 
     driverController.rightBumper().whileTrue(linearActuator.ActuatorIn(1.5));
 
-    compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.runTo(Meters.of(0.), Meters.of(0.01) ));
+    compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.runTo(Meters.of(0), Meters.of(0.01) ));
 
     compBoardOne.CompBoardOneButtonL1().whileTrue(elevatorSubsystem.runTo(Meters.of(0.6), Meters.of(0.01)));
 
