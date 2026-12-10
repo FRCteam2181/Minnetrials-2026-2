@@ -55,9 +55,9 @@ public class ElevatorSubsystem extends SubsystemBase {
       .withControlMode(ControlMode.CLOSED_LOOP)
       // How far the chain, belt or rope moves for each turn of the drum: a drum with a 0.0254 m radius.
       // With this set, the gains and limits are in meters.
-      .withMechanismCircumference(Meters.of(0.00635).times(2 * Math.PI))
+      .withMechanismCircumference(Meters.of(0.07094))
       // Feedback constants (PID), in volts per meter of error, on the real robot and in simulation.
-      .withClosedLoopController(.03, 0.0, 0.000)
+      .withClosedLoopController(.1, 0.0, 0.000)
       .withSimClosedLoopController(178.292, 0.0, 0.033)
       // The fastest the closed loop is allowed to move and accelerate the elevator.
       // Feedforward constants, in volts per meter per second, on the real robot and in simulation.
@@ -126,6 +126,28 @@ public class ElevatorSubsystem extends SubsystemBase {
   public Command set(double dutyCycle) {
     return elevator.set(dutyCycle);
   }
+
+  public Command zeroEncoder() {
+    return runOnce(() -> motor.setEncoderPosition(Meters.of(0.0))).ignoringDisable(true).withName("Elevator Zero Encoder");
+  }
+
+  public Command forceDown(double speed){
+    return startRun(() -> {
+
+      motor.stopClosedLoopController();
+      motor.setMechanismLimitsEnabled(false);
+      
+      }
+      , 
+      () -> motor.setDutyCycle(-Math.abs(speed)))
+      .finallyDo(() -> {
+        motor.setDutyCycle(0.0);
+        motor.setMechanismLimitsEnabled(true);
+        motor.startClosedLoopController();
+      })
+      .withName("Elevator Set Down");
+    }
+  
 
   /** True while the carriage is within a tolerance of a height. */
   public Trigger near(Distance height, Distance tolerance) {

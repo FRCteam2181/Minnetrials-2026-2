@@ -145,11 +145,16 @@ public class RobotContainer {
 
     //compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.run(Meters.of(0)));
 
-    compBoardOne.CompBoardOneButtonL1().whileTrue(elevatorSubsystem.run(Meters.of(0.3)));
+    compBoardOne.CompBoardOneButtonL1().whileTrue(elevatorSubsystem.run(Meters.of(0.4)));
+
+    
 
 
-    compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.set(-0.2));
-
+    compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.set(-0.5));
+    compBoardOne.CompBoardOneButtonStart().whileTrue(elevatorSubsystem.set(-0.5));
+    compBoardOne.CompBoardOneButtonD().whileTrue(elevatorSubsystem.set(0.5));
+    compBoardOne.CompBoardOneButtonR2().whileTrue(elevatorSubsystem.forceDown(0.2));
+    compBoardOne.CompBoardOneButtonL2().whileTrue(elevatorSubsystem.zeroEncoder());
     //compBoardOne.CompBoardOneButtonL1().whileTrue(elevatorSubsystem.set(0.2));
 
 
