@@ -63,15 +63,14 @@ public class ElevatorSubsystem extends SubsystemBase {
       // Feedforward constants, in volts per meter per second, on the real robot and in simulation.
       //.withFeedforward(new ElevatorFeedforward(0.0, 0.00, 0.0, 0.000))
       //.withSimFeedforward(new ElevatorFeedforward(.0, 0.007, 11.733, 0.001))
-      // Gearing from the motor rotor to the drum: 15.0 motor rotations per turn of it.
-      .withGearing(new MechanismGearing(9.0))
-      // The elevator is a 2 stage cascade: each stage moves as far again as the one below
-      // it, so the carriage moves 2 times as far as the chain or belt. This divides the
-      // gearing above by the stages, so it has to come after it.
-      .withCascadingElevatorStages(2)
+      // Workaround for YAMS 2026.10.13 GearBox.div() bug in withCascadingElevatorStages(2):
+      // 9:1 gearbox on a 2-stage cascade = 4.5:1 effective reduction (2/9 mech rot per motor rot).
+      .withGearing(new MechanismGearing(9.0 / 2.0))
       .withMotorInverted(false)
       .withIdleMode(MotorMode.BRAKE)
       .withStatorCurrentLimit(Amps.of(60.0))
+      // Hardware soft limits enforced by the SPARK Flex (withHardLimits is sim-only).
+      .withSoftLimits(Meters.of(0.0), Meters.of(0.95))
       // Where the carriage is when the robot turns on.
       .withStartingPosition(Meters.of(0.0))
       // Telemetry name and how much to publish.
@@ -137,7 +136,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   public void periodic() {
     // Publishes the elevator's telemetry, and applies anything changed through live tuning.
     elevator.updateTelemetry();
-    SmartDashboard.putNumber("Elevator Height", spark.getEncoder().getPosition());
+    SmartDashboard.putNumber("Elevator Height (m)", elevator.getHeight().in(Meters));
   }
 
   @Override
@@ -146,4 +145,3 @@ public class ElevatorSubsystem extends SubsystemBase {
     elevator.simIterate();
   }
 }
-
