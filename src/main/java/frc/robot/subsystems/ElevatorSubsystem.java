@@ -13,6 +13,7 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 // import org.wpilib.hardware.bus;
 import edu.wpi.first.wpilibj.CAN;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.math.Pair;
 import edu.wpi.first.math.controller.ElevatorFeedforward;
 import edu.wpi.first.math.system.plant.DCMotor;
@@ -56,12 +57,12 @@ public class ElevatorSubsystem extends SubsystemBase {
       // With this set, the gains and limits are in meters.
       .withMechanismCircumference(Meters.of(0.00635).times(2 * Math.PI))
       // Feedback constants (PID), in volts per meter of error, on the real robot and in simulation.
-      .withClosedLoopController(178.292, 0.0, 0.011)
+      .withClosedLoopController(.03, 0.0, 0.000)
       .withSimClosedLoopController(178.292, 0.0, 0.033)
       // The fastest the closed loop is allowed to move and accelerate the elevator.
       // Feedforward constants, in volts per meter per second, on the real robot and in simulation.
-      .withFeedforward(new ElevatorFeedforward(0.0, 0.007, 11.733, 0.001))
-      .withSimFeedforward(new ElevatorFeedforward(.0, 0.007, 11.733, 0.001))
+      //.withFeedforward(new ElevatorFeedforward(0.0, 0.00, 0.0, 0.000))
+      //.withSimFeedforward(new ElevatorFeedforward(.0, 0.007, 11.733, 0.001))
       // Gearing from the motor rotor to the drum: 15.0 motor rotations per turn of it.
       .withGearing(new MechanismGearing(9.0))
       // The elevator is a 2 stage cascade: each stage moves as far again as the one below
@@ -136,6 +137,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   public void periodic() {
     // Publishes the elevator's telemetry, and applies anything changed through live tuning.
     elevator.updateTelemetry();
+    SmartDashboard.putNumber("Elevator Height", spark.getEncoder().getPosition());
   }
 
   @Override

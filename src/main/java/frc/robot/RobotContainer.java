@@ -143,9 +143,14 @@ public class RobotContainer {
 
     driverController.rightBumper().whileTrue(linearActuator.ActuatorIn(1.5));
 
-    compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.runTo(Meters.of(0), Meters.of(0.01) ));
+    //compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.run(Meters.of(0)));
 
-    compBoardOne.CompBoardOneButtonL1().whileTrue(elevatorSubsystem.runTo(Meters.of(0.6), Meters.of(0.01)));
+    compBoardOne.CompBoardOneButtonL1().whileTrue(elevatorSubsystem.run(Meters.of(0.3)));
+
+
+    compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.set(-0.2));
+
+    //compBoardOne.CompBoardOneButtonL1().whileTrue(elevatorSubsystem.set(0.2));
 
 
     // Set the default command for the roller subsystem to an instance of
