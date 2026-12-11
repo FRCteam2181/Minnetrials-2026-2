@@ -77,6 +77,8 @@ public class RobotContainer {
 
     NamedCommands.registerCommand("Elevator Max Height", elevatorSubsystem.runTo(Meters.of(0), Meters.of(0.01) ));
 
+    // NamedCommands.registerCommand("Elevator Lowest Height", elevatorSubsystem.runTo(Meters.of(0), Meters.of(-0.01) ));
+
     // Set the options to show up in the Dashboard for selecting auto modes. If you
     // add additional auto modes you can add additional lines here with
     // autoChooser.addOption
@@ -150,7 +152,7 @@ public class RobotContainer {
     
 
 
-    compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.set(-0.35));
+    compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.set(-0.4));
     compBoardOne.CompBoardOneButtonStart().whileTrue(elevatorSubsystem.set(-0.5));
     compBoardOne.CompBoardOneButtonD().whileTrue(elevatorSubsystem.set(0.5));
     compBoardOne.CompBoardOneButtonR2().whileTrue(elevatorSubsystem.forceDown(0.2));

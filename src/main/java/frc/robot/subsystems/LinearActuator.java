@@ -39,6 +39,13 @@ public class LinearActuator extends SubsystemBase {
     SparkFlexConfig rollerConfig = new SparkFlexConfig();
     rollerConfig.voltageCompensation(RollerConstants.ROLLER_MOTOR_VOLTAGE_COMP);
     rollerConfig.smartCurrentLimit(RollerConstants.ROLLER_MOTOR_CURRENT_LIMIT);
+
+    // rollerConfig.softLimit
+    // .forwardSoftLimit(100)
+    // .forwardSoftLimitEnabled(true)
+    // .reverseSoftLimit(0)
+    // .reverseSoftLimitEnabled(true);
+
    // rollerMotorBottom.configure(rollerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     rollerMotorTop.configure(rollerConfig.inverted(false), ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
