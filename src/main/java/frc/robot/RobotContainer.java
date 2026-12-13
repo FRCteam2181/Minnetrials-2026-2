@@ -25,6 +25,7 @@ import frc.robot.subsystems.CANDriveSubsystem;
 import frc.robot.subsystems.LinearActuator;
 import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.utils.controllerUtils.compBoardOne.CompBoardOne;
+import java.util.function.BooleanSupplier;
 
 /**
  * This class is where the bulk of the robot should be declared. Since
@@ -67,6 +68,8 @@ public class RobotContainer {
     // Set up command bindings
     configureBindings();
 
+    NamedCommands.registerCommand("Elevator Max Height", elevatorSubsystem.runTo(Meters.of(0), Meters.of(0.1) ));
+
     autoChooser = AutoBuilder.buildAutoChooser();
 
     // Set the default auto (do nothing)
@@ -75,7 +78,7 @@ public class RobotContainer {
     // Add a simple auto option to have the robot drive forward for 1 second then stop
     autoChooser.addOption("Drive Forward", driveSubsystem.arcadeDriveCommand(0.5, 0).withTimeout(1));
 
-    NamedCommands.registerCommand("Elevator Max Height", elevatorSubsystem.runTo(Meters.of(0), Meters.of(0.01) ));
+    
 
     // NamedCommands.registerCommand("Elevator Lowest Height", elevatorSubsystem.runTo(Meters.of(0), Meters.of(-0.01) ));
 
@@ -152,7 +155,7 @@ public class RobotContainer {
     
 
 
-    compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.set(-0.4));
+    compBoardOne.CompBoardOneButtonR1().whileTrue(elevatorSubsystem.set(() -> elevatorSubsystem.slowDown().get() ? .2 : .4)); //This one
     compBoardOne.CompBoardOneButtonStart().whileTrue(elevatorSubsystem.set(-0.5));
     compBoardOne.CompBoardOneButtonD().whileTrue(elevatorSubsystem.set(0.5));
     compBoardOne.CompBoardOneButtonR2().whileTrue(elevatorSubsystem.forceDown(0.2));

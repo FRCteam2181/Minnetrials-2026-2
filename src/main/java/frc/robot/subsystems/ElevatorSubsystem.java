@@ -6,6 +6,8 @@ import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.Seconds;
 
+import java.util.function.BooleanSupplier;
+
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -29,6 +31,8 @@ import yams.motorcontrollers.SmartMotorControllerConfig.ControlMode;
 import yams.motorcontrollers.SmartMotorControllerConfig.MotorMode;
 import yams.motorcontrollers.local.SparkWrapper;
 import yams.motorcontrollers.SmartMotorControllerConfig.TelemetryVerbosity;
+import java.util.function.DoubleSupplier;
+import java.util.function.Supplier;
 
 
 
@@ -48,6 +52,10 @@ public class ElevatorSubsystem extends SubsystemBase {
     12,
     MotorType.kBrushless
   );
+
+  public Supplier<Boolean> slowDown() {
+    return () -> elevator.getHeight().gt(Meters.of(.85));
+  }
 
   // What the motor controller should do: its control mode, gains, gearing and limits.
   private final SmartMotorControllerConfig smcConfig =
@@ -70,7 +78,7 @@ public class ElevatorSubsystem extends SubsystemBase {
       .withIdleMode(MotorMode.BRAKE)
       .withStatorCurrentLimit(Amps.of(60.0))
       // Hardware soft limits enforced by the SPARK Flex (withHardLimits is sim-only).
-      .withSoftLimits(Meters.of(0.0), Meters.of(0.95))
+      .withSoftLimits(Meters.of(0.0), Meters.of(1.173))
       // Where the carriage is when the robot turns on.
       .withStartingPosition(Meters.of(0.0))
       // Telemetry name and how much to publish.
@@ -125,6 +133,12 @@ public class ElevatorSubsystem extends SubsystemBase {
   /** Drive the elevator with a duty cycle from -1 to 1. The closed loop is not used. */
   public Command set(double dutyCycle) {
     return elevator.set(dutyCycle);
+    //.until(slowDown()).andThen(set(dutyCycle/2));
+  }
+
+  public Command set(Supplier<Double> dutyCycle) {
+    return elevator.set(dutyCycle);
+    //.until(slowDown()).andThen(set(dutyCycle/2));
   }
 
   public Command zeroEncoder() {
